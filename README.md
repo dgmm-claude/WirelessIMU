@@ -27,6 +27,8 @@
 
 ```
 PROJECT_wirelessIMU/
+├── README.md                            # 本文件
+├── PROTOCOL.md                          # 📡 通信协议（端口 / 数据包 / 命令 / OTA 全文）
 ├── 图片/                                # 实物展示图片 & 实测曲线图
 ├── 测试数据/                            # 实测原始数据（可复现）
 │   └── battery_vbin_B4.csv              # 电池放电分箱实测数据（电压区间→放电时长）
@@ -60,10 +62,15 @@ PROJECT_wirelessIMU/
     │   ├── CMakeLists.txt
     │   ├── partitions.csv               # OTA 双分区表 (4MB Flash)
     │   └── sdkconfig
-    └── 多IMU数据展示/                    # Python 上位机
+    └── 多IMU数据展示/                    # Python 上位机 (MIT)
         ├── multi_imu_dashboard.py        # Dashboard UI (Pygame + OpenGL)
-        └── multi_imu_core.py             # 核心服务（设备发现、连接、控制 API）
+        ├── multi_imu_core.py             # 核心服务（设备发现、连接、控制 API）
+        ├── api_reference.md              # MultiImuService 完整 API 参考
+        ├── requirements.txt              # Python 依赖
+        └── LICENSE                       # MIT License
 ```
+
+> 各顶层子目录（`HARDWARE/`、`3D打印文件/`、`SOFTWARE/ESP32C3固件/`、`SOFTWARE/多IMU数据展示/`）下均放置了对应协议的 `LICENSE` 全文，详见文末[开源协议](#-开源协议)。
 
 ---
 
@@ -223,6 +230,8 @@ python multi_imu_dashboard.py
 - **UDP 4212**（发现通道）：设备周期性广播 Beacon 帧，上位机自动发现
 - **HTTP 8080**（OTA 通道）：接收固件上传
 
+> 完整协议规格（数据包字节布局、Q15 编码、命令清单、OTA 用法）见 [`PROTOCOL.md`](PROTOCOL.md)。
+
 ---
 
 ## 🐛 已知问题
@@ -272,6 +281,8 @@ PCB 丝印上 X 轴和 Y 轴的标注与实际传感器芯片定义的方向不�
 | ESP32-C3 固件 | `SOFTWARE/ESP32C3固件/` | [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) |
 | Python 上位机 | `SOFTWARE/多IMU数据展示/` | [MIT License](https://opensource.org/licenses/MIT) |
 | 文档与物料清单 | `README.md`、`BOM/` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+各组件目录下均已放置对应协议的 `LICENSE` 全文（`HARDWARE/LICENSE`、`3D打印文件/LICENSE`、`SOFTWARE/ESP32C3固件/LICENSE`、`SOFTWARE/多IMU数据展示/LICENSE`）。
 
 第三方组件沿用其各自原始协议：
 
